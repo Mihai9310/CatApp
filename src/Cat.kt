@@ -1,11 +1,16 @@
 class Cat(val name: String, var age: Int, var weight: Int) {
 
-    fun walk() {
-        if (weight > 0) weight--
+    fun walk(steps: Int) {
+        weight -= steps
+        if (weight < 0) weight = 0
     }
 
     fun eat() {
-        weight++
+        if (weight < 20) {
+            weight++
+        } else {
+            println("$name can't eat more! Weight can't go above 20.")
+        }
     }
 
     override fun toString(): String {
@@ -14,22 +19,16 @@ class Cat(val name: String, var age: Int, var weight: Int) {
 }
 
 fun main() {
-    val cat1 = Cat("Flathead", 7, 10)
-    val cat2 = Cat("Cupra", 2, 7)
+    val binnie = Cat("Binnie", 10, 10)
+    val clyde = Cat("Clyde", 5, 5)
+    val flathead = Cat("Flathead", 7, 10)
+    val cupra = Cat("Cupra", 2, 7)
 
-    // Flathead eats twice
-    cat1.eat()
-    cat1.eat()
+    binnie.walk(4)
+    clyde.walk(2)
 
-    // Display Flathead's details
-    println(cat1)
-
-    // Cupra walks four times
-    cat2.walk()
-    cat2.walk()
-    cat2.walk()
-    cat2.walk()
-
-    // Display Cupra's details
-    println(cat2)
+    println(binnie)
+    println(clyde)
+    println(cupra)
+    println(flathead)
 }
